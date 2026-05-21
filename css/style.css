@@ -210,23 +210,102 @@
   display: none;
 }
 
-/*** Service ***/
+/*** Service Section Master Wrapper ***/
+/*** Service Section Master Wrapper ***/
+.service-section-wrapper {
+    position: relative;
+    background: url('../img/mzd_mountain.png') no-repeat center center;
+    background-size: cover;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 0 !important;
+}
+
+/* Background image ka dark green tint overlay taake background thoda deep ho aur cards pop-up karein */
+.service-bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Absolute Grid container above overlay */
+.service-cards-container {
+    position: relative;
+    z-index: 5;
+}
+
+/*** NO TRANSPARENCY - 100% CRYSTAL CLEAR SOLID CARDS ***/
 .service-item {
-  box-shadow: 0 0 45px rgba(0, 0, 0, 0.08);
-  transition: 0.5s;
+    background: #ffffff !important; /* Pure solid opaque white background */
+    border: none !important;
+    backdrop-filter: none !important; /* Blur aur transparency ko mukammal khatam kar diya */
+    -webkit-backdrop-filter: none !important;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3) !important; /* Heavy shadow for premium separation */
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    transform: translateY(0);
 }
 
+/* Card inner padding */
+.core-service-card {
+    padding: 35px 25px !important;
+}
+
+/* Headings: Dark Forest Green for maximum contrast on white background */
+.core-service-card h5 {
+    color: #1E3D1A !important; 
+    font-size: 1.35rem !important;
+    font-weight: 700 !important; /* Maximum weight for readability */
+    margin-bottom: 15px !important;
+    letter-spacing: 0.3px;
+}
+
+/* Paragraph: Clean High-Contrast Dark Grey */
+.core-service-card p {
+    color: #2d3748 !important; /* Deep contrast charcoal grey */
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+    font-weight: 500 !important; /* Normal se thoda heavy taake text khil kar aaye */
+    margin-bottom: 0 !important;
+}
+
+/* Icons: Fresh Bright Leaf Green */
+.core-service-card i {
+    color: #4E9F3D !important;
+    display: inline-block;
+    margin-bottom: 20px !important;
+    transition: 0.4s;
+}
+
+/*** HOVER STATE - REVERSES TO HIGH-CONTRAST GREEN THEME ***/
 .service-item:hover {
-  background: var(--primary);
+    transform: translateY(-15px) !important;
+    background: #1E3D1A !important; /* Shifts to rich dark kashmiri green */
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5) !important;
 }
 
-.service-item * {
-  transition: 0.5s;
+/* Hover effects for inner text */
+.service-item:hover .core-service-card h5 {
+    color: #ffffff !important;
 }
 
-.service-item:hover * {
-  color: var(--light) !important;
+.service-item:hover .core-service-card p {
+    color: #f7fafc !important; /* Crystal clear off-white on green background */
 }
+
+.service-item:hover .core-service-card i {
+    color: #ffffff !important; /* Icons become pure white on hover */
+    transform: scale(1.15);
+}
+
+
+
+
 
 /*** Food Menu ***/
 .nav-pills .nav-item .active {
