@@ -152,9 +152,12 @@
 
 /*** Hero Header ***/
 .hero-header {
-  background:
-    linear-gradient(rgba(15, 23, 43, 0.9), rgba(15, 23, 43, 0.9)),
-    url(../img/bg-hero.jpg);
+  background: 
+    linear-gradient(
+      rgba(24, 43, 20, 0.75),   /* Top side: Deep Dark Forest Green (75% opacity) */
+      rgba(15, 28, 13, 0.85)    /* Bottom side: Darker Green shadow for text contrast */
+    ), 
+    url(../img/mzd.webp);
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -473,4 +476,78 @@
   margin-right: 0;
   padding-right: 0;
   border-right: none;
+}
+
+
+
+/* marquee */
+/* --- HERO SECTION GAP REMOVAL --- */
+/* Hero section ke margin aur padding ko strictly reset karein taake gap zero ho jaye */
+.hero-header {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* --- PREMIUM KASHMIRI MARQUEE STYLE --- */
+.kashmir-marquee-section {
+    width: 100%;
+    margin-top: -48px !important;    padding-top: 0 !important;
+    margin-bottom: 0 !important;
+    overflow: hidden;
+    background-color: #1e3d1a; /* Tree Shadow Dark Green Background */
+    border-top: 4px solid #bba14f; /* Premium Subtle Gold Border */
+    border-bottom: 4px solid #bba14f; /* Premium Subtle Gold Border */
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);
+    position: relative;
+    z-index: 99; /* Hero ke container ke opar force karne ke liye */
+}
+
+.kashmir-marquee-wrapper {
+    overflow: hidden;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 24px 0; /* Marquee ki height ko bada aur bold karne ke liye */
+}
+
+.kashmir-marquee-content {
+    display: flex;
+    white-space: nowrap;
+    animation: kashmirSmoothScroll 22s linear infinite; /* Dynamic smooth rotation */
+}
+
+/* Mouse hover karne par text temporary ruk jaye premium feel ke liye */
+.kashmir-marquee-section:hover .kashmir-marquee-content {
+    animation-play-state: paused;
+}
+
+.kashmir-marquee-content span {
+    color: #ffffff;
+    font-size: 1.35rem; /* Text size bada kar diya gaya hai */
+    font-weight: 700; /* Bold typography */
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 0 50px; /* Do texts ke darmiyan ka space */
+    display: flex;
+    align-items: center;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif; /* Clean modern layout font */
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+/* Icons ko light green/gold multi-tone touch dene ke liye */
+.kashmir-marquee-content span i {
+    color: #5cb85c; /* Fresh Leaf Green for symbols */
+    margin-right: 15px;
+    font-size: 1.6rem; /* Icons ka size bara kar diya */
+    filter: drop-shadow(0px 0px 5px rgba(92, 184, 92, 0.4));
+}
+
+/* Seamless Animation without any stutter or white space */
+@keyframes kashmirSmoothScroll {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
 }
